@@ -4,6 +4,12 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.48] - 2026-12-15 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.47...v1.0.48)
+
+### Added
+
+- **Tip me tab** · A Tip me tab links to my Ko-fi page.
+
 ## [1.0.47] - 2026-11-15 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.46...v1.0.47)
 
 ### Added

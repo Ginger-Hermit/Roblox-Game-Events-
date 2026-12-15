@@ -1,7 +1,7 @@
-// Patch note: Lets Google confirm the site is ours
+// Patch note: A Tip me tab links to my Ko-fi page.
 // Update check: compares this page's BUILD with version.txt on the same site (nothing about you is sent).
-const BUILD = "1.0.47";
-const NOTE = "";
+const BUILD = "1.0.48";
+const NOTE = "A Tip me tab links to my Ko-fi page.";
 (async () => {
   try {
     const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });
