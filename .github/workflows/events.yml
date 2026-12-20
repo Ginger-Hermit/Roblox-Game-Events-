@@ -4,7 +4,7 @@ on:
     - cron: "7 17 * * *"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,9 +15,10 @@ jobs:
           RUN_KEY: ${{ secrets.RUN_KEY }}
         run: |
           C=""
-          for _ in $(seq 1 60); do
-            R=$(curl -fsS -m 300 -X POST -H "X-Run-Key: $RUN_KEY" "https://roblox-game-events.pages.dev/api/run?cursor=$C") || { echo "helper not reachable"; break; }
+          for _ in $(seq 1 120); do
+            R=$(curl -fsS -m 300 -X POST -H "X-Run-Key: $RUN_KEY" "https://roblox-game-events.pages.dev/api/run?cursor=$C") || { echo "helper not reachable"; exit 1; }
             echo "$R"
-            [ "$(echo "$R" | jq -r .done)" = "true" ] && break
+            [ "$(echo "$R" | jq -r .done)" = "true" ] && exit 0
             C=$(echo "$R" | jq -r '.cursor | @uri')
           done
+          echo "ran out of rounds"; exit 1

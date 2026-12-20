@@ -4,6 +4,12 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.49] - 2026-12-20 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.48...v1.0.49)
+
+### Fixed
+
+- **Bot fixes** · The Discord bot no longer double-posts, and the daily job goes red when it breaks.
+
 ## [1.0.48] - 2026-12-15 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.47...v1.0.48)
 
 ### Added

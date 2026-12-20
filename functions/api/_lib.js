@@ -1,6 +1,6 @@
 // Shared bits for the Turn on / Turn off / daily run functions. Storage: the SUBS KV binding.
 export const HOOK = /^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/(\d+)\/([\w-]+)$/;
-export const MAX_SUBS = 300, MAX_PER_HOOK = 5, PER_RUN = 6, POSTS_A_DAY = 3;
+export const MAX_SUBS = 300, MAX_PER_HOOK = 5, PER_RUN = 3, POSTS_A_DAY = 3;
 const UA = { "User-Agent": "roblox-game-events/1.0" };
 export const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json" } });
 export const keyFor = (hook, game) => "sub:" + HOOK.exec(hook)[1] + ":" + game;
@@ -41,7 +41,7 @@ export async function card(e, s, logo) {
   if (now != null) l.push("- **Playing now:** " + now.toLocaleString("en-US"));
   l.push(`- [Play now](https://www.roblox.com/games/${s.game})`);
   const text = (e.displayDescription || "").slice(0, 1500);
-  const c = { title: e.displayTitle || e.title || "New event", description: (text ? text + "\n\n" : "") + l.join("\n"),
+  const c = { title: String(e.displayTitle || e.title || "New event").slice(0, 256), description: (text ? text + "\n\n" : "") + l.join("\n"),
     url: "https://www.roblox.com/events/" + e.id, color: 0xF28C28, author: { name: "New " + s.name + " event" } };
   if (logo) c.thumbnail = { url: logo };
   const pic = await picture(e); if (pic) c.image = { url: pic };
