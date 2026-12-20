@@ -54,7 +54,7 @@ flowchart LR
 
 ## Privacy
 > [!NOTE]
-> - **Saved on the helper (only after Turn on):** the game and your webhook, so it can post. **Turn off** deletes them. Webhooks idle for 30 days are deleted automatically.
+> - **Saved on the helper (only after Turn on):** the game and your webhook, so it can post. **Turn off** deletes them. Webhooks idle for 90 days are deleted automatically.
 > - **Saved on your device only:** theme, text size, and any games and webhooks you choose to remember. Delete them in Settings.
 > - Nothing else is collected. More on the [Stay safe](https://roblox-game-events.pages.dev/safety.html) page.
 

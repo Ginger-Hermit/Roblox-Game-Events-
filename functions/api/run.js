@@ -17,6 +17,7 @@ export async function onRequestPost({ request, env }) {
   let posted = 0, removed = 0;
   for (const k of page.keys) {
     const s = JSON.parse(await env.SUBS.get(k.name) || "null"); if (!s) continue;
+    const save = () => env.SUBS.put(k.name, JSON.stringify(s));
     try {
       s.uni = s.uni || await universe(s.game);
       const hook = await unlock(s.hook, env); s.hook = await lock(hook, env);
@@ -31,14 +32,15 @@ export async function onRequestPost({ request, env }) {
         const c = await card(e, s, logo); if (old) c.author.name = "New photo: " + s.name + " event";
         const r = await post(hook, c);
         if (r.status === 404 || r.status === 401) { await env.SUBS.delete(k.name); removed++; s.gone = true; break; }
-        if (!r.ok) continue;              // Discord busy: try again tomorrow
+        if (!r.ok) break;                 // Discord busy: try again tomorrow
         if (!old) s.seen.push(id); s.pics[id] = pk;
         n++; posted++; s.last = new Date().toISOString();
+        await save();                     // remember it now, so it never posts twice
       }
-      // Auto-delete: nothing posted for 30 days (counts from turn on); tells the channel first.
+      // Auto-delete: nothing posted for 90 days (counts from turn on); tells the channel first.
       const quiet = Math.max(...[s.last, s.on].map(d => Date.parse(d || 0) || 0));
-      if (!s.gone && now - quiet > 30 * 864e5) { await post(hook, { title: "Stopped following: " + s.name, color: 0xF28C28, author: { name: "Roblox Game Events" }, description: "No new events for 30 days. Tap Start on the site to follow it again." }); await env.SUBS.delete(k.name); removed++; s.gone = true; }
-      if (!s.gone) { s.seen = s.seen.slice(-200); s.pics = Object.fromEntries(Object.entries(s.pics || {}).filter(([i]) => s.seen.includes(i))); await env.SUBS.put(k.name, JSON.stringify(s)); }
+      if (!s.gone && now - quiet > 90 * 864e5) { await post(hook, { title: "Stopped following: " + s.name, color: 0xF28C28, author: { name: "Roblox Game Events" }, description: "No new events for 90 days. Tap Start on the site to follow it again." }); await env.SUBS.delete(k.name); removed++; s.gone = true; }
+      if (!s.gone) { s.seen = s.seen.slice(-200); s.pics = Object.fromEntries(Object.entries(s.pics || {}).filter(([i]) => s.seen.includes(i))); await save(); }
     } catch (e) { /* skip this one today */ }
   }
   return json({ done: page.list_complete, cursor: page.list_complete ? null : page.cursor, checked: page.keys.length, posted, removed });
