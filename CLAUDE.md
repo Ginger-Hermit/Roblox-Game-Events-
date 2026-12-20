@@ -23,6 +23,7 @@ A failed Check opens an issue called "Check failed". Only look when Ginger says,
 - Casual words, short buttons, no jargon on screen.
 - Never ask for keys or webhooks in chat. Nothing is saved on the page.
 - Change only what's asked.
+- After every code change: review the diff for security flaws (keys, permission checks, pings, user input) and breaking flaws (crashes, double posts, Discord or Cloudflare limits, old saved data). Fix what you find; report in one line.
 
 ## Discord bot
 - Never post the same event twice: save what was posted right after each post.
