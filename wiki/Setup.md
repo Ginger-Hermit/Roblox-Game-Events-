@@ -10,8 +10,8 @@
 > You need to be an admin (or have "Manage Webhooks") in the Discord server you want posts in.
 
 ## Step 1: Copy the game link
-1. Open the game in the Roblox app or website.
-2. Tap **Share**, then **Copy link**.
+1. Open the game's page on roblox.com in a web browser.
+2. Copy the address. It needs `/games/` and a number in it. Links from the app's **Share** button don't work.
 
 ## Step 2: Make a Discord channel link (webhook)
 1. In Discord, open your server.

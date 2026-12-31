@@ -1,7 +1,7 @@
-// Patch note: A Tip me tab links to my Ko-fi page.
+// Patch note: Busy games no longer miss events, Remember only keeps links that work, and the Privacy page is corrected.
 // Update check: compares this page's BUILD with version.txt on the same site (nothing about you is sent).
-const BUILD = "1.0.48";
-const NOTE = "A Tip me tab links to my Ko-fi page.";
+const BUILD = "1.0.49";
+const NOTE = "Busy games no longer miss events, Remember only keeps links that work, and the Privacy page is corrected.";
 (async () => {
   try {
     const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });

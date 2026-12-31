@@ -23,14 +23,14 @@
 > 1. In Discord: channel settings → **Integrations** → **Webhooks** → **New Webhook** → **Copy Webhook URL**.
 > 2. Open [roblox-game-events.pages.dev](https://roblox-game-events.pages.dev).
 > 3. Paste the game link and the webhook.
-> 4. Tap **Turn on**. It posts "Now following" plus the events running now.
+> 4. Tap **Start**. It posts "Now following" plus the events running now.
 
 ## Buttons
 | Button | What it does |
 |---|---|
-| **Turn on** | Follows the game. New events post once a day. |
-| **Turn off** | Stops posts and deletes the game and webhook from the helper. |
-| **Post again** | Reposts the current events (once every 10 minutes). |
+| **Start** | Follows the game. New events post once a day. |
+| **Stop** | Stops posts and deletes the game and webhook from the helper. |
+| **Post again** | Reposts the current events (up to 5 times a day). |
 
 ## How it works
 ```mermaid
@@ -50,12 +50,13 @@ flowchart LR
 
 > [!WARNING]
 > - **Keep your webhook secret.** Anyone with it can post in your channel.
-> - **Turn on saves your game and webhook** on the helper so it can post. [Read the risks](https://roblox-game-events.pages.dev/safety.html#risk).
+> - **Start saves your game and webhook** on the helper so it can post. [Read the risks](https://roblox-game-events.pages.dev/safety.html#risk).
 
 ## Privacy
 > [!NOTE]
-> - **Saved on the helper (only after Turn on):** the game and your webhook, so it can post. **Turn off** deletes them. Webhooks idle for 30 days are deleted automatically.
+> - **Saved on the helper (only after Start):** the game, your webhook, the start date and which events it has seen, so it can post. **Stop** deletes them. Webhooks idle for 30 days are deleted automatically.
 > - **Saved on your device only:** theme, text size, and any games and webhooks you choose to remember. Delete them in Settings.
+> - **Kept for up to 24 hours:** your IP address and a count of your tries, to stop spam.
 > - Nothing else is collected. More on the [Stay safe](https://roblox-game-events.pages.dev/safety.html) page.
 
 ## Licence

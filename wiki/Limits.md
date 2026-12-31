@@ -12,7 +12,9 @@
 | Posts per game per day | 3 |
 | Games per channel | 5 |
 | Games on the helper in total | 300 |
-| Post again | Once every 10 minutes |
+| Start | 5 a day per person (20 failed tries) |
+| Post again | 5 a day per person |
+| No new events | Stops by itself after 30 days |
 | Events checked per game | Latest 25 |
 
 When the helper is full, Start says "It's full right now".

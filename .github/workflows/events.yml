@@ -16,8 +16,9 @@ jobs:
         run: |
           C=""
           for _ in $(seq 1 60); do
-            R=$(curl -fsS -m 300 -X POST -H "X-Run-Key: $RUN_KEY" "https://roblox-game-events.pages.dev/api/run?cursor=$C") || { echo "helper not reachable"; break; }
+            R=$(curl -fsS -m 300 -X POST -H "X-Run-Key: $RUN_KEY" "https://roblox-game-events.pages.dev/api/run?cursor=$C") || { echo "::error::Helper not reachable"; exit 1; }
             echo "$R"
-            [ "$(echo "$R" | jq -r .done)" = "true" ] && break
+            [ "$(echo "$R" | jq -r .done)" = "true" ] && exit 0
             C=$(echo "$R" | jq -r '.cursor | @uri')
           done
+          echo "::error::Stopped before every game was checked"; exit 1

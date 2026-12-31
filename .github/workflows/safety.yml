@@ -1,4 +1,4 @@
-# Patch note: leak scan on every push; dead link check weekly. Silent when fine, red cross when not.
+# Patch note: leak scan on every push; dead link check weekly (skips sites that block bots). Silent when fine, red cross when not.
 name: Safety
 on:
   push:
@@ -22,5 +22,5 @@ jobs:
       - name: Check for dead links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude-loopback 'site/**/*.html' '*.md'
+          args: --no-progress --exclude-loopback --exclude '^https://(ko-fi\.com|en\.help\.roblox\.com|support\.discord\.com)/' 'site/**/*.html' '*.md'
           fail: true

@@ -15,7 +15,7 @@ for f in os.listdir(SITE):
         s = open(p).read()
         if 'style="' in s: bad.append(f"{f}: inline style is blocked by the page's security rule")
         for ref in re.findall(r'(?:href|src)="([^"#:]+)"', s):
-            if ref not in ("./", "#") and not os.path.exists(os.path.join(SITE, ref)):
+            if ref not in ("./", "#") and not os.path.exists(os.path.join(SITE, ref.lstrip("/"))):
                 bad.append(f"{f}: broken link {ref}")
 v = open(os.path.join(SITE, "version.txt")).read().strip()
 if f'const BUILD = "{v}";' not in open(os.path.join(SITE, "update.js")).read(): bad.append("update.js BUILD does not match version.txt")
