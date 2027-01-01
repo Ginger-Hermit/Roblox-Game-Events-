@@ -25,12 +25,18 @@
 > 3. Paste the game link (a Roblox share link works too) and the webhook.
 > 4. Tap **Start**. It posts "Now following" plus the events running now.
 
+**Want a log?** Make a webhook in a second channel, paste it under **More options** → **Log channel**, then tap **Start**. It tells you when that game starts, stops or has a problem.
+
+Stuck? The [step-by-step guide](https://github.com/Ginger-Hermit/Roblox-Game-Events-/wiki/Setup) has every tap.
+
 ## Buttons
 | Button | What it does |
 |---|---|
 | **Start** | Follows the game. New events post once a day. |
-| **Stop** (in More options) | Stops posts and deletes the game and webhook from the helper. |
+| **Stop** (in More options) | Asks first, then stops posts and deletes the game and webhook from the helper. |
 | **Post again** (in More options) | Reposts the current events (up to 5 times a day). |
+| **Log channel** (in More options) | Optional. Messages about this game only: started, stopped or a problem. |
+| **Remember on this device** | Keeps the game and webhook in your browser, so you can pick them from a list. |
 
 ## How it works
 ```mermaid

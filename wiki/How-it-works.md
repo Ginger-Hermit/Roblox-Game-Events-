@@ -11,6 +11,7 @@
 3. The helper reads the game's public event list from Roblox.
 4. Any event it hasn't seen before, and that hasn't ended, gets posted. Max 3 a day per game.
 5. If Discord says the webhook is gone, the helper deletes that game and webhook by itself. The same happens after 30 days with no new events.
+6. If you added a log channel, it hears when your game starts, stops or has a problem. A problem is told once, not every day.
 
 ```mermaid
 flowchart TD
