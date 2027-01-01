@@ -18,7 +18,7 @@
 | No new events | Stops by itself after 30 days |
 | Events checked per game | Up to 25 running or coming up |
 
-Daily limits start fresh at midnight UTC.
+Daily limits start fresh at midnight UTC. People on the same home internet may share them.
 
 When the helper is full, Start says "It's full right now".
 

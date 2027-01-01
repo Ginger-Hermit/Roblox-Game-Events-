@@ -1,7 +1,7 @@
-// Patch note: Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away.
+// Patch note: Stop always stays stopped, events can't post twice when storage is full, and the page says exactly which link is wrong.
 // Update check: compares this page's BUILD with version.txt on the same site (nothing about you is sent).
-const BUILD = "1.0.55";
-const NOTE = "Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away.";
+const BUILD = "1.0.56";
+const NOTE = "Stop always stays stopped, events can't post twice when storage is full, and the page says exactly which link is wrong.";
 (async () => {
   try {
     const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });

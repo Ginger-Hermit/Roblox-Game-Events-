@@ -4,6 +4,12 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.56] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.55...v1.0.56)
+
+### Fixed
+
+- **Tougher against breaks** · Stop always stays stopped, events can't post twice when storage is full, and the page says exactly which link is wrong.
+
 ## [1.0.55] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.54...v1.0.55)
 
 ### Changed
