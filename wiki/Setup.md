@@ -27,17 +27,16 @@
 1. Open [the website](https://roblox-game-events.pages.dev).
 2. Paste the game link in box 1.
 3. Paste the channel link in box 2.
-4. Tap **Send a test**. A post should show in your channel.
-5. Tap **Start**.
+4. Tap **Start**. A "Now following" post should show in your channel.
 
 > [!TIP]
-> Done. New events now post once a day. Tap **Stop** any time to delete your details.
+> Done. New events now post once a day. Tap **Stop** (in More options) any time to delete your details.
 
 ## Extra: a log channel
 Want to know when a game starts, stops or has a problem? Use a separate, private channel.
 
 1. Make a webhook in that channel, like in step 2.
-2. On the website, open **Add a log channel (optional)** and paste it.
+2. On the website, open **More options** and paste it under **Log channel**.
 3. Tap **Start**. If the game is already on, this just adds the log.
 
 To turn the log off, delete its webhook in Discord.

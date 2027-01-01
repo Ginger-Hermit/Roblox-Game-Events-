@@ -4,6 +4,12 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.55] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.54...v1.0.55)
+
+### Changed
+
+- **Tidier Home page** · Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away.
+
 ## [1.0.54] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.53...v1.0.54)
 
 ### Fixed

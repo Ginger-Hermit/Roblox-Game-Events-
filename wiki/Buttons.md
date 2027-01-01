@@ -9,9 +9,8 @@
 | Button | What it does |
 |---|---|
 | **Start** | Follows the game. Posts "Now following" and current events, then new events once a day. |
-| **Send a test** | Posts one "Now following" card so you know the link works. Nothing is saved. |
-| **Post again** | Posts the game's current events again, up to 3. Works 5 times a day. |
-| **Stop** | Stops posts and deletes the game and channel link from our helper. |
+| **Post again** (in More options) | Posts the game's current events again, up to 3. Works 5 times a day. |
+| **Stop** (in More options) | Asks first, then stops posts and deletes the game and channel link from our helper. |
 
 > [!NOTE]
 > All buttons need the game link and channel link filled in. Stop needs the same pair you started with.

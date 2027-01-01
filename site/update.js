@@ -1,7 +1,7 @@
-// Patch note: A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name.
+// Patch note: Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away.
 // Update check: compares this page's BUILD with version.txt on the same site (nothing about you is sent).
-const BUILD = "1.0.54";
-const NOTE = "A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name.";
+const BUILD = "1.0.55";
+const NOTE = "Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away.";
 (async () => {
   try {
     const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });

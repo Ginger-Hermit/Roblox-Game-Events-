@@ -6,7 +6,7 @@
 
 </div>
 
-Last updated: 1 Jan 2027. Page version 1.0.54 · Live at roblox-game-events.pages.dev.
+Last updated: 1 Jan 2027. Page version 1.0.55 · Live at roblox-game-events.pages.dev.
 `tools/release.py` keeps the version and date up to date. Keep this file under 50 lines.
 
 ## What it is

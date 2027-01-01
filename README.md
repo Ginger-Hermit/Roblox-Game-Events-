@@ -29,8 +29,8 @@
 | Button | What it does |
 |---|---|
 | **Start** | Follows the game. New events post once a day. |
-| **Stop** | Stops posts and deletes the game and webhook from the helper. |
-| **Post again** | Reposts the current events (up to 5 times a day). |
+| **Stop** (in More options) | Stops posts and deletes the game and webhook from the helper. |
+| **Post again** (in More options) | Reposts the current events (up to 5 times a day). |
 
 ## How it works
 ```mermaid

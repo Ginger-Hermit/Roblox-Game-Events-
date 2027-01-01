@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Patch note: A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://discord.com https://ptb.discord.com https://canary.discord.com https://discordapp.com">
+<!-- Patch note: Start is easier to find, Stop asks first, and Post again, Stop and the log channel are in More options. Send a test is gone, as Start already posts straight away. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'">
 <title>Roblox Game Events</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="home.css"><script src="prefs.js"></script></head><body><div class="card">
 <h1>Roblox Game Events</h1><div id="newver" class="newver" role="status" hidden>New version ready. <a href="#" id="reloadnow">Refresh now</a></div><nav class="tabs main"><a class="tab on" href="./">Home</a><a class="tab" href="github.html">GitHub</a><a class="tab" href="settings.html">Settings</a><a class="tab" href="https://ko-fi.com/gingerhermit" target="_blank" rel="noopener">Tip me</a></nav>
 <p class="lead">Get a Discord message when your favourite Roblox game starts an event. Takes 2 minutes.</p>
@@ -10,29 +10,32 @@
 <details class="saved" id="savedBox" hidden><summary>Your games (<span id="savedN">0</span>)</summary>
 <div class="sv" id="sv"></div></details>
 <label class="label" for="hook">2. Choose where to post</label>
-<div class="row"><input id="hook" type="password" placeholder="https://discord.com/api/webhooks/..." autocomplete="off"></div>
-<label class="sw"><input type="checkbox" id="remember"><span class="k"></span>Remember on this phone</label>
-<div id="nameRow" hidden><input id="label" placeholder="Name it, like #events" maxlength="30" autocomplete="off"></div>
-<p id="hookMsg" class="msg" role="status"></p>
+<div class="row"><input id="hook" type="password" placeholder="Paste the link from Discord" autocomplete="off"></div>
 <details class="help"><summary>How do I get this link?</summary>
 <ol class="steps"><li>In Discord, open your server and long-press (or right-click) the channel you want.</li><li>Tap <b>Edit Channel</b>, then <b>Integrations</b>, then <b>Webhooks</b>.</li><li>Tap <b>New Webhook</b>, then <b>Copy Webhook URL</b>.</li><li>Paste it above.</li></ol>
-<p class="msg">You need Manage Webhooks permission on the server. Keep the link private: anyone with it can post in your channel.</p></details>
+<p class="msg">You need Manage Webhooks permission on the server. Keep the link private: anyone with it can post in your channel.</p><p class="msg">Stuck? <a href="https://github.com/Ginger-Hermit/Roblox-Game-Events-/wiki/Setup" target="_blank" rel="noopener">Read the step-by-step guide</a></p></details>
+<label class="sw"><input type="checkbox" id="remember"><span class="k"></span>Remember on this device</label>
+<div id="nameRow" hidden><input id="label" placeholder="Name it, like #events" maxlength="30" autocomplete="off"></div>
+<p id="hookMsg" class="msg" role="status"></p>
 <details class="saved" id="hooksBox" hidden><summary>Your channels (<span id="hooksN">0</span>)</summary>
 <div class="sv" id="hv"></div></details>
-<details class="help" id="logBox"><summary>Add a log channel (optional)</summary>
-<p class="msg">A separate channel that tells you when this game starts, stops or has a problem. Make a webhook there the same way and paste it here.</p>
-<input id="log" type="password" aria-label="Log channel link" placeholder="https://discord.com/api/webhooks/..." autocomplete="off">
-<p class="msg">Already started? Paste it and tap Start again. To turn the log off, delete its webhook in Discord.</p></details>
+<p class="label">3. Start posting</p>
+<button class="btn main big" id="on">Start</button>
+<p id="onMsg" class="msg" role="status"></p>
+<p class="msg">Checks once a day. Ends by itself after 30 days with no new events. Stop any time in More options.</p>
+<details class="help" id="logBox"><summary>More options</summary>
+<p class="label">Already started this game?</p>
+<p class="msg">Keep the same two links in the boxes above.</p>
+<div class="pair"><button class="btn" id="again">Post again</button><button class="btn" id="off">Stop</button></div>
+<div class="sure" id="sure" hidden><p id="sureText"></p><div class="pair"><button class="btn yes" id="yes">Yes, stop</button><button class="btn" id="keep">Keep it</button></div></div>
+<label class="label" for="log">Log channel (optional)</label>
+<p class="msg">Get told in another channel when this game starts, stops or has a problem. Paste its link, then tap Start.</p>
+<input id="log" type="password" placeholder="Paste its link from Discord" autocomplete="off"></details>
+<p class="label">What a post looks like</p>
 <div class="dc"><div class="dc-head"><span class="dc-av"></span><b>Roblox Game Events</b><span class="dc-bot">APP</span><span class="dc-time">Today at 6:00 pm</span></div>
 <div class="pv"><span class="pv-icon"></span><p class="pv-by">New <span id="pvGame">Roblox game</span> event</p><p class="pv-t">Halloween Party</p><p>Spooky pets, candy hunts and a haunted house.</p>
 <ul><li><b>Starts:</b> <span class="pv-ts">Fri 31 Oct, 6:00 pm</span></li><li><b>Ends:</b> <span class="pv-ts">Sun 2 Nov, 6:00 pm</span></li><li><b>Starts in:</b> <span class="pv-ts">in 2 days</span></li><li><b>Type:</b> Special event</li><li><b>Interested:</b> 12,480 players</li><li><span class="pv-l">Play now</span></li></ul>
 <div class="pv-pic"></div></div></div>
-<p class="label">3. Start posting</p>
-<button class="btn main big" id="on">Start</button>
-<p class="small"><button class="linkbtn" id="post">Send a test</button> &middot; <button class="linkbtn" id="again">Post again</button> &middot; <button class="linkbtn" id="off">Stop</button></p>
-<p id="onMsg" class="msg" role="status"></p>
-<p class="msg">Checks once a day. Ends by itself after 30 days with no new events. Stop deletes your details from our helper.</p>
-<p class="small">Need help? <a href="https://github.com/Ginger-Hermit/Roblox-Game-Events-/wiki/Setup" target="_blank" rel="noopener">Read the step-by-step guide</a></p>
-<p class="foot"><a href="safety.html#safe">Stay safe</a> &middot; <a href="safety.html#privacy">Privacy</a> &middot; <a href="safety.html#risk">Risks</a> &middot; <a href="safety.html#legal">Legal</a> &middot; <a href="https://github.com/Ginger-Hermit/Roblox-Game-Events-" target="_blank" rel="noopener">GitHub</a></p>
+<p class="foot"><a href="safety.html">Safety, privacy and legal</a></p>
 <p class="small">Built by Claude, an AI &middot; Personal use only &middot; Not an official Roblox or Discord product &middot; No guarantees</p>
 </div><script src="setup.js"></script><script src="update.js"></script></body></html>

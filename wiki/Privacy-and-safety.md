@@ -12,7 +12,7 @@
 
 **Log channel (optional):** only gets messages about your own game: started, stopped or a problem.
 
-**Saved on your phone:** your theme and text size, and webhooks you chose to remember. Settings → **Forget all** clears them.
+**Saved on your device:** your theme and text size, and webhooks you chose to remember. Settings → **Forget all** clears them.
 
 **Not saved:** anything else. No accounts, no tracking.
 
