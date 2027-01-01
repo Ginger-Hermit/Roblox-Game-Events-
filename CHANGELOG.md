@@ -4,6 +4,30 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.53] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.52...v1.0.53)
+
+### Added
+
+- **Log channel for everyone** · Anyone can add a log channel that says when their own game starts, stops or has a problem. It replaces the site owner's log.
+
+## [1.0.52] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.51...v1.0.52)
+
+### Added
+
+- **Share links work** · You can paste a Roblox share link as the game link. Our helper looks up the game.
+
+## [1.0.51] - 2026-12-31 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.50...v1.0.51)
+
+### Added
+
+- **Log channel** · The site owner can link a private Discord log channel for starts, stops, errors and daily totals. It never gets webhooks or IP addresses.
+
+## [1.0.50] - 2026-12-31 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.49...v1.0.50)
+
+### Fixed
+
+- **Popular games post again** · Popular games now post their current events. Error text is easier to read, and busy Discord gets the right advice.
+
 ## [1.0.49] - 2026-12-31 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.48...v1.0.49)
 
 ### Fixed

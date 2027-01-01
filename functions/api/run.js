@@ -1,5 +1,5 @@
 // Daily check, called by .github/workflows/events.yml in parts: POST /api/run?cursor=... until done is true.
-import { PER_RUN, POSTS_A_DAY, json, universe, events, post, card, icon, lock, unlock } from "./_lib.js";
+import { PER_RUN, POSTS_A_DAY, json, universe, events, post, card, shared, lock, unlock, busy, tell } from "./_lib.js";
 // Compare keys without stopping at the first wrong letter.
 // The event's main photo id, so a new photo can be spotted.
 const picKey = e => String((e.thumbnails || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0)).map(t => t.mediaId).find(Boolean) || "");
@@ -14,32 +14,46 @@ export async function onRequestPost({ request, env }) {
     await env.SUBS.put("lastrun", String(Date.now()));
   }
   const page = await env.SUBS.list({ prefix: "sub:", limit: PER_RUN, cursor });
-  let posted = 0, removed = 0;
+  const sum = { checked: page.keys.length, posted: 0, removed: 0, problems: 0 };
   for (const k of page.keys) {
     const s = JSON.parse(await env.SUBS.get(k.name) || "null"); if (!s) continue;
+    let part = "roblox", ended = "", trouble = "";   // part: what to blame if this fails. The other two are for the person's own log
     try {
       s.uni = s.uni || await universe(s.game);
-      const hook = await unlock(s.hook, env); s.hook = await lock(hook, env);
-      const now = Date.now(); let n = 0, logo; s.last = s.last || new Date(now).toISOString();
-      for (const e of await events(s.uni)) {
+      part = "other"; const hook = await unlock(s.hook, env); s.hook = await lock(hook, env);
+      const now = Date.now(); let x;
+      let n = now - (Date.parse(s.on || 0) || 0) < 12 * 3600e3 ? s.first || 0 : 0;   // posts from Start count towards today's 3
+      s.last = s.last || new Date(now).toISOString();
+      part = "roblox"; const list = await events(s.uni); part = "discord";
+      for (const e of list) {
         const id = String(e.id), pk = picKey(e), old = s.seen.includes(id); s.pics = s.pics || {};
         if (old && (!(id in s.pics) || s.pics[id] === pk)) { s.pics[id] = pk; continue; }   // seen, same photo
         const t = e.eventTime || {};
         if (t.endUtc && Date.parse(t.endUtc) < now) { if (!old) s.seen.push(id); s.pics[id] = pk; continue; }
         if (n >= POSTS_A_DAY) continue;   // left for tomorrow
-        if (logo === undefined) logo = await icon(s.uni);
-        const c = await card(e, s, logo); if (old) c.author.name = "New photo: " + s.name + " event";
+        n++; x = x || await shared(s.uni);     // counts tries too, so a failing webhook can't use up the run
+        const c = await card(e, s, x); if (old) c.author.name = "New photo: " + s.name + " event";
         const r = await post(hook, c);
-        if (r.status === 404 || r.status === 401) { await env.SUBS.delete(k.name); removed++; s.gone = true; break; }
-        if (!r.ok) continue;              // Discord busy: try again tomorrow
+        if (r.status === 404 || r.status === 401) { await env.SUBS.delete(k.name); sum.removed++; s.gone = true; ended = "The webhook for posts was deleted in Discord."; break; }
+        if (!r.ok) { trouble = "Discord didn't take a post."; continue; }   // Discord busy: try again tomorrow
         if (!old) s.seen.push(id); s.pics[id] = pk;
-        n++; posted++; s.last = new Date().toISOString();
+        sum.posted++; s.last = new Date().toISOString();
       }
       // Auto-delete: nothing posted for 30 days (counts from turn on); tells the channel first.
       const quiet = Math.max(...[s.last, s.on].map(d => Date.parse(d || 0) || 0));
-      if (!s.gone && now - quiet > 30 * 864e5) { await post(hook, { title: "Stopped following: " + s.name, color: 0xF28C28, author: { name: "Roblox Game Events" }, description: "No new events for 30 days. Tap Start on the site to follow it again." }); await env.SUBS.delete(k.name); removed++; s.gone = true; }
-      if (!s.gone) { s.seen = s.seen.slice(-200); s.pics = Object.fromEntries(Object.entries(s.pics || {}).filter(([i]) => s.seen.includes(i))); await env.SUBS.put(k.name, JSON.stringify(s)); }
-    } catch (e) { /* skip this one today */ }
+      if (!s.gone && now - quiet > 30 * 864e5) { await post(hook, { title: "Stopped following: " + s.name, color: 0xF28C28, author: { name: "Roblox Game Events" }, description: "No new events for 30 days. Tap Start on the site to follow it again." }); await env.SUBS.delete(k.name); sum.removed++; s.gone = true; ended = "No new events for 30 days."; }
+    } catch (e) {   // skip the rest of this one today
+      trouble = part === "discord" ? "Discord didn't answer." : part === "other" ? "Something went wrong in our helper."
+        : busy(e.status) ? "Roblox didn't answer." : "Roblox couldn't find this game.";
+    }
+    if (s.gone) { await tell(env, s, "bad", "Stopped", ended + " Tap Start on the site to follow it again."); continue; }
+    if (trouble) sum.problems++;
+    // Told once, not every day, until a check works again.
+    if (trouble && !s.bad && await tell(env, s, "bad", "Problem", trouble + " We'll keep trying once a day.")) delete s.log;
+    if (trouble) s.bad = true; else delete s.bad;
+    // Saved even when something failed half way, so nothing posts twice.
+    s.seen = s.seen.slice(-200); s.pics = Object.fromEntries(Object.entries(s.pics || {}).filter(([i]) => s.seen.includes(i)));
+    try { await env.SUBS.put(k.name, JSON.stringify(s)); } catch (e) { sum.problems++; }
   }
-  return json({ done: page.list_complete, cursor: page.list_complete ? null : page.cursor, checked: page.keys.length, posted, removed });
+  return json({ done: page.list_complete, cursor: page.list_complete ? null : page.cursor, ...sum });
 }

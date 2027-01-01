@@ -6,9 +6,11 @@
 
 </div>
 
-**Saved on the helper (after Start):** game number, game name, webhook (locked), list of seen events, the date you turned it on.
+**Saved on the helper (after Start):** game number, game name, webhook (locked), log channel webhook if you add one (locked), list of seen events, the date you turned it on.
 
 **Kept for up to 24 hours:** your IP address and a count of your tries, to stop spam.
+
+**Log channel (optional):** only gets messages about your own game: started, stopped or a problem.
 
 **Saved on your phone:** your theme and text size, and webhooks you chose to remember. Settings → **Forget all** clears them.
 

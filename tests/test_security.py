@@ -6,6 +6,9 @@ checks = {
     "Turn on needs HOOK_KEY": "!env.HOOK_KEY" in f("functions/api/turn-on.js"),
     "Daily run needs RUN_KEY": "!env.RUN_KEY ||" in f("functions/api/run.js"),
     "Webhooks encrypted (AES-GCM)": "AES-GCM" in f("functions/api/_lib.js"),
+    "Logs hide webhook links": "[webhook hidden]" in f("functions/api/_lib.js"),
+    "Log links encrypted too": f("functions/api/turn-on.js").count("s.log = ") == f("functions/api/turn-on.js").count("s.log = await lock(log, env)") == 2,
+    "Changing a log needs the full webhook": "!(await owns(s, hook, env))" in f("functions/api/turn-on.js"),
     "Posts can't ping anyone": "allowed_mentions: { parse: [] }" in f("functions/api/_lib.js"),
     "Strict page safety rules": all(x in f("site/_headers") for x in
         ["default-src 'none'", "script-src 'self'", "frame-ancestors 'none'", "nosniff"]),

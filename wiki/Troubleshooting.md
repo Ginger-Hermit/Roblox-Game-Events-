@@ -10,9 +10,13 @@
 |---|---|---|
 | Only "Now following", no events | The game has no events running | Wait. New ones post daily. |
 | "That isn't a Discord webhook link" | Wrong link pasted | Copy the webhook again (see [[Setup]]) |
+| "Discord is busy" or "Roblox is busy" | They're slow or down | Try again in a minute |
 | "That webhook doesn't work" | Webhook was deleted | Make a new one |
+| "That log webhook doesn't work" | The log channel's webhook was deleted | Make a new one, or clear the log box |
+| "Make a separate webhook for the log channel" | Same link in both boxes | Make another webhook for the log |
 | "Couldn't find that game on Roblox" | Wrong game link | Copy the link from the game's page |
-| "Share links don't work here" | Link came from the app's Share button | Copy the address from the game's page in a web browser |
+| "Couldn't find a game from that link" | The share link is for something else, or has expired | Use **Share** on the game's own page |
+| "Couldn't look up that share link" | Roblox didn't answer | Copy the address of the game's page instead |
 | "Too many tries today" | Daily limit reached (see [[Limits]]) | Try again tomorrow |
 | Posts stopped | Webhook deleted, no new events for 30 days, or Roblox changed its list | Tap Start again, with a new webhook if the old one was deleted |
 | "New version ready" | Site updated | Tap Refresh now |

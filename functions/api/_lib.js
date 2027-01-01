@@ -1,15 +1,45 @@
 // Shared bits for the Turn on / Turn off / daily run functions. Storage: the SUBS KV binding.
-export const HOOK = /^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/(\d+)\/([\w-]+)$/;
-export const MAX_SUBS = 300, MAX_PER_HOOK = 5, PER_RUN = 6, POSTS_A_DAY = 3;
-const UA = { "User-Agent": "roblox-game-events/1.0" };
+export const HOOK = /^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/(\d{1,25})\/([\w-]{1,120})$/;
+export const MAX_SUBS = 300, MAX_PER_HOOK = 5, PER_RUN = 3, POSTS_A_DAY = 3;   // PER_RUN: Cloudflare's free plan allows 50 outside requests per run, one game can need 15
+export const UA = { "User-Agent": "roblox-game-events/1.0" };
 export const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json" } });
 export const keyFor = (hook, game) => "sub:" + HOOK.exec(hook)[1] + ":" + game;
-export async function get(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
-export async function universe(game) { return (await get(`https://apis.roblox.com/universes/v1/places/${game}/universe`)).universeId; }
-export async function events(uni) { return (await get(`https://apis.roblox.com/virtual-events/v1/universes/${uni}/virtual-events?limit=25`)).data || []; }
+// Gives up after 10 seconds, so a silent Roblox counts as busy and nobody is left waiting.
+export async function get(url) { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(10000) }); if (!r.ok) throw Object.assign(new Error(url + " " + r.status), { status: r.status }); return r.json(); }
+export async function universe(game) {
+  const id = (await get(`https://apis.roblox.com/universes/v1/places/${game}/universe`)).universeId;
+  if (!id) throw Object.assign(new Error("no such game"), { status: 404 });
+  return id;
+}
+// Running and coming events only. Without fromUtc Roblox sends the oldest first, so games with a long history look empty.
+export async function events(uni) { return (await get(`https://apis.roblox.com/virtual-events/v1/universes/${uni}/virtual-events?limit=25&fromUtc=${new Date().toISOString()}`)).data || []; }
 export async function post(hook, card) {
   return fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ embeds: [card], allowed_mentions: { parse: [] } }) });
 }
+export const hide = s => String(s).replace(/[^\s`]*\/webhooks\/[^\s`]*/gi, "[webhook hidden]");
+// Text from outside shows as plain code in the log: no links, pings or formatting.
+const plain = s => "`" + (String(s).replace(/[`\s]+/g, " ").trim() || "?") + "`";
+// Each person's own log channel, if they added one: s.log is its webhook, locked like s.hook. It only hears about their own game.
+// Returns true when Discord says that webhook is gone, so it can be forgotten.
+const LOG_COLOUR = { good: 0x2E8B57, info: 0x5865F2, bad: 0xC0392B };
+export async function tell(env, s, kind, title, text = "") {
+  if (!s.log) return false;
+  const description = hide(plain(s.name) + ` ([${s.game}](https://www.roblox.com/games/${s.game}))` + (text && "\n" + text)).slice(0, 1500);
+  try { const r = await post(await unlock(s.log, env), { title, description, color: LOG_COLOUR[kind], timestamp: new Date().toISOString() }); return r.status === 404 || r.status === 401; }
+  catch (e) { return false; }
+}
+// Counts one try for this person today. True when they've had their share.
+export async function overLimit(env, request, kind, max) {
+  const key = kind + ":" + (request.headers.get("CF-Connecting-IP") || "x"), n = Number(await env.SUBS.get(key) || 0);
+  if (n >= max) return true;
+  try { await env.SUBS.put(key, String(n + 1), { expirationTtl: 86400 }); } catch (e) {}   // storage takes one count a second, so a quick second try may go uncounted
+  return false;
+}
+// Busy (429 or 5xx, or no answer) means try later; anything else means the link itself is wrong.
+export const busy = s => !s || s === 429 || s >= 500;
+export const DISCORD_BUSY = "Discord is busy. Try again in a minute.", BAD_HOOK = "That webhook doesn't work. Make a new one and try again.";
+export const gameError = e => busy(e.status) ? "Roblox is busy. Try again in a minute." : "Couldn't find that game on Roblox.";
+export async function hookStatus(hook) { try { return (await fetch(hook, { headers: UA })).status; } catch (e) { return 0; } }
 export async function picture(e) {
   const id = (e.thumbnails || []).sort((a, b) => (a.rank || 0) - (b.rank || 0)).map(t => t.mediaId).find(Boolean);
   if (!id) return null;
@@ -17,22 +47,23 @@ export async function picture(e) {
     return d[0] && d[0].state === "Completed" ? d[0].imageUrl : null; } catch (x) { return null; }
 }
 export async function body(request) {
-  try { const b = await request.json(); return { game: Number(b.game), name: String(b.name || "Roblox game").slice(0, 60), hook: String(b.hook || "").trim() }; }
+  try { const b = await request.json(); return { game: Number(b.game), name: String(b.name || "Roblox game").slice(0, 60), hook: String(b.hook || "").trim(), log: String(b.log || "").trim() }; }
   catch (e) { return {}; }
 }
-export async function icon(uni) {
+async function icon(uni) {
   try { return (await get(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${uni}&size=150x150&format=Png`)).data[0].imageUrl; } catch (x) { return null; }
 }
-async function playing(uni) {
-  try { return (await get(`https://games.roblox.com/v1/games?universeIds=${uni}`)).data[0].playing; } catch (x) { return null; }
-}
+export async function gameInfo(uni) { return (await get(`https://games.roblox.com/v1/games?universeIds=${uni}`)).data[0]; }
+async function playing(uni) { try { return (await gameInfo(uni)).playing; } catch (x) { return null; } }
+// Things every card for one game shares: its icon and players online.
+export async function shared(uni) { const [logo, now] = await Promise.all([icon(uni), playing(uni)]); return { logo, now }; }
 async function interested(id) {
   try { return (await get(`https://apis.roblox.com/virtual-events/v1/virtual-events/${id}/rsvps/counters`)).counters.going; } catch (x) { return null; }
 }
 const ts = (s, f) => s ? `<t:${Math.floor(Date.parse(s) / 1000)}:${f}>` : "not recorded";
 // The Discord card for one new event: text, then a tidy bullet list.
-export async function card(e, s, logo) {
-  const t = e.eventTime || {}, going = await interested(e.id), now = s.uni ? await playing(s.uni) : null;
+export async function card(e, s, { logo, now }) {
+  const t = e.eventTime || {}, going = await interested(e.id);
   const cats = (e.eventCategories || []).map(c => c.category).filter(Boolean);
   const l = ["- **Starts:** " + ts(t.startUtc, "f"), "- **Ends:** " + ts(t.endUtc, "f")];
   if (t.startUtc && Date.parse(t.startUtc) > Date.now()) l.push("- **Starts in:** " + ts(t.startUtc, "R"));

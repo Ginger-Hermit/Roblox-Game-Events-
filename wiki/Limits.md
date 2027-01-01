@@ -14,8 +14,9 @@
 | Games on the helper in total | 300 |
 | Start | 5 a day per person (20 failed tries) |
 | Post again | 5 a day per person |
+| Share links | 30 a day per person |
 | No new events | Stops by itself after 30 days |
-| Events checked per game | Latest 25 |
+| Events checked per game | Up to 25 running or coming up |
 
 When the helper is full, Start says "It's full right now".
 

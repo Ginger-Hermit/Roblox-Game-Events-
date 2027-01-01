@@ -10,8 +10,8 @@
 > You need to be an admin (or have "Manage Webhooks") in the Discord server you want posts in.
 
 ## Step 1: Copy the game link
-1. Open the game's page on roblox.com in a web browser.
-2. Copy the address. It needs `/games/` and a number in it. Links from the app's **Share** button don't work.
+1. Open the game in the Roblox app or website.
+2. Tap **Share**, then **Copy link**. The address of the game's page works too.
 
 ## Step 2: Make a Discord channel link (webhook)
 1. In Discord, open your server.
@@ -32,6 +32,15 @@
 
 > [!TIP]
 > Done. New events now post once a day. Tap **Stop** any time to delete your details.
+
+## Extra: a log channel
+Want to know when a game starts, stops or has a problem? Use a separate, private channel.
+
+1. Make a webhook in that channel, like in step 2.
+2. On the website, open **Add a log channel (optional)** and paste it.
+3. Tap **Start**. If the game is already on, this just adds the log.
+
+To turn the log off, delete its webhook in Discord.
 
 ---
 

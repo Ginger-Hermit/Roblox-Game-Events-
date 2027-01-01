@@ -17,6 +17,7 @@ Each event shows up in Discord as one card.
 | **Starts in** | Live countdown |
 | **Type** | The kind of event, from Roblox |
 | **Interested** | Players who tapped "Notify me" |
+| **Playing now** | Players in the game when it posted |
 | **Play now** | Opens the game |
 | **Picture** | The event's thumbnail, if it has one |
 | **Small picture** | The game's icon |

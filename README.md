@@ -22,7 +22,7 @@
 > **2 minutes, works on a phone**
 > 1. In Discord: channel settings → **Integrations** → **Webhooks** → **New Webhook** → **Copy Webhook URL**.
 > 2. Open [roblox-game-events.pages.dev](https://roblox-game-events.pages.dev).
-> 3. Paste the game link and the webhook.
+> 3. Paste the game link (a Roblox share link works too) and the webhook.
 > 4. Tap **Start**. It posts "Now following" plus the events running now.
 
 ## Buttons
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Good to know
 > [!NOTE]
-> - **No spam:** each event posts once, at most 3 a day.
+> - **No spam:** each event posts once (again only if its photo changes), at most 3 a day per game.
 > - **Limit:** one channel can follow up to 5 games.
 > - **Depends on Roblox:** uses its public events list. If Roblox changes it, posts stop.
 
@@ -54,9 +54,10 @@ flowchart LR
 
 ## Privacy
 > [!NOTE]
-> - **Saved on the helper (only after Start):** the game, your webhook, the start date and which events it has seen, so it can post. **Stop** deletes them. Webhooks idle for 30 days are deleted automatically.
+> - **Saved on the helper (only after Start):** the game, your webhook, your log channel's webhook if you add one, the start date and which events it has seen, so it can post. **Stop** deletes them. Webhooks idle for 30 days are deleted automatically.
 > - **Saved on your device only:** theme, text size, and any games and webhooks you choose to remember. Delete them in Settings.
 > - **Kept for up to 24 hours:** your IP address and a count of your tries, to stop spam.
+> - **Log channel (optional):** only gets messages about your own game: started, stopped or a problem.
 > - Nothing else is collected. More on the [Stay safe](https://roblox-game-events.pages.dev/safety.html) page.
 
 ## Licence
