@@ -4,6 +4,12 @@ Every change, newest first. Layout: [Keep a Changelog](https://keepachangelog.co
 
 Updates up to 1.0.42 have no version number, so they are grouped by day.
 
+## [1.0.54] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.53...v1.0.54)
+
+### Fixed
+
+- **Bug fixes** · A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name.
+
 ## [1.0.53] - 2027-01-01 · [code](https://github.com/Ginger-Hermit/Roblox-Game-Events-/compare/v1.0.52...v1.0.53)
 
 ### Added

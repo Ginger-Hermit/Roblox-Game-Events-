@@ -14,6 +14,11 @@ function shareLink() {
   const m = /share(?:[-_]links)?\/?\?code=([0-9a-f]{32})&type=([a-z]+)/i.exec(t);
   return m && { code: m[1], type: m[2] };
 }
+// Puts the game's normal link, with its name, in the box.
+function showGame(id, name) {
+  $("game").value = "https://www.roblox.com/games/" + id + "/" + String(name).replace(/['’]/g, "").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+  $("game").dispatchEvent(new Event("input"));
+}
 let looking = null;   // the look-up under way, if any
 async function lookUp(link) {
   const was = $("game").value; let d = {};
@@ -21,14 +26,13 @@ async function lookUp(link) {
   try { d = await (await fetch("api/share", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(link) })).json(); } catch (e) {}
   if ($("game").value !== was) return;   // changed while we looked
   if (!d.game) return say("gameMsg", d.msg || "Couldn't look up that share link. Check your internet, or paste the address of the game's page.", false);
-  $("game").value = "https://www.roblox.com/games/" + d.game + "/" + String(d.name).replace(/['’]/g, "").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-  $("game").dispatchEvent(new Event("input"));
+  showGame(d.game, d.name);
 }
 // Start, Test and the rest wait for a look-up, so tapping straight after pasting works.
 async function looked() { if (looking) { say("onMsg", "Looking up the game...", true); await looking; } }
 $("game").addEventListener("input", () => {
   const g = readGame();
-  $("pvGame").textContent = g ? g.name : "your game";
+  $("pvGame").textContent = g ? g.name : "Roblox game";
   if (!$("game").value.trim()) return say("gameMsg", "", true);
   const link = !g && shareLink();
   if (link) { const me = looking = lookUp(link).finally(() => { if (looking === me) looking = null; }); return; }
@@ -65,7 +69,7 @@ async function turn(what) {
   try {
     const r = await fetch("api/turn-" + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ game: g.id, name: g.name, hook, log }) });
     const d = await r.json(); say("onMsg", d.msg || "Something went wrong.", r.ok);
-    if (r.ok && what === "on") { okPair = p; okLog = log; remember(); }
+    if (r.ok && what === "on") { if (d.name && g.name === "Roblox game") showGame(g.id, d.name); okPair = p; okLog = log; remember(); }
   } catch (e) { say("onMsg", "Couldn't reach the helper. Try again later.", false); }
   busy = false;
 }

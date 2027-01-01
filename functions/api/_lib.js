@@ -28,9 +28,11 @@ export async function tell(env, s, kind, title, text = "") {
   try { const r = await post(await unlock(s.log, env), { title, description, color: LOG_COLOUR[kind], timestamp: new Date().toISOString() }); return r.status === 404 || r.status === 401; }
   catch (e) { return false; }
 }
+// Tries per person per day. The day (UTC) is part of the name, so every count starts fresh at midnight.
+export const triesKey = (request, kind) => kind + ":" + (request.headers.get("CF-Connecting-IP") || "x") + ":" + new Date().toISOString().slice(0, 10);
 // Counts one try for this person today. True when they've had their share.
 export async function overLimit(env, request, kind, max) {
-  const key = kind + ":" + (request.headers.get("CF-Connecting-IP") || "x"), n = Number(await env.SUBS.get(key) || 0);
+  const key = triesKey(request, kind), n = Number(await env.SUBS.get(key) || 0);
   if (n >= max) return true;
   try { await env.SUBS.put(key, String(n + 1), { expirationTtl: 86400 }); } catch (e) {}   // storage takes one count a second, so a quick second try may go uncounted
   return false;
@@ -46,17 +48,19 @@ export async function picture(e) {
   try { const d = (await get(`https://thumbnails.roblox.com/v1/assets?assetIds=${id}&returnPolicy=PlaceHolder&size=768x432&format=Png`)).data || [];
     return d[0] && d[0].state === "Completed" ? d[0].imageUrl : null; } catch (x) { return null; }
 }
+// A link with only a number has no name in it, so Roblox's own name is used instead.
+export const NAMELESS = "Roblox game";
+export const named = (name, x) => name === NAMELESS && x && x.name ? String(x.name).slice(0, 60) : name;
 export async function body(request) {
-  try { const b = await request.json(); return { game: Number(b.game), name: String(b.name || "Roblox game").slice(0, 60), hook: String(b.hook || "").trim(), log: String(b.log || "").trim() }; }
+  try { const b = await request.json(); return { game: Number(b.game), name: String(b.name || NAMELESS).slice(0, 60), hook: String(b.hook || "").trim(), log: String(b.log || "").trim() }; }
   catch (e) { return {}; }
 }
 async function icon(uni) {
   try { return (await get(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${uni}&size=150x150&format=Png`)).data[0].imageUrl; } catch (x) { return null; }
 }
 export async function gameInfo(uni) { return (await get(`https://games.roblox.com/v1/games?universeIds=${uni}`)).data[0]; }
-async function playing(uni) { try { return (await gameInfo(uni)).playing; } catch (x) { return null; } }
-// Things every card for one game shares: its icon and players online.
-export async function shared(uni) { const [logo, now] = await Promise.all([icon(uni), playing(uni)]); return { logo, now }; }
+// Things every card for one game shares: its icon, players online and real name.
+export async function shared(uni) { const [logo, g] = await Promise.all([icon(uni), gameInfo(uni).catch(() => null)]); return { logo, now: g?.playing, name: g?.name }; }
 async function interested(id) {
   try { return (await get(`https://apis.roblox.com/virtual-events/v1/virtual-events/${id}/rsvps/counters`)).counters.going; } catch (x) { return null; }
 }

@@ -145,7 +145,7 @@ How Roblox Game Events works (from the code in this repo):
 - **Hosting:** Static site in `site/`, serverless endpoints in `functions/api/` (`turn-on`, `turn-off`, `run`).
 - **Storage:** A key-value store (binding `SUBS`). One record per follow: game, webhook, posted event IDs.
 - **Webhook at rest:** encrypted with AES-GCM; key is SHA-256 of the `HOOK_KEY` secret. Never stored in plain text when the secret is set.
-- **Schedule:** GitHub Actions (`.github/workflows/events.yml`) calls `/api/run` daily at 17:07 UTC (plus a weekly run Mondays 06:23 UTC), paging through follows with a `cursor`. Protected by an `X-Run-Key` header (`RUN_KEY` secret).
+- **Schedule:** GitHub Actions (`.github/workflows/events.yml`) calls `/api/run` daily at 17:07 UTC, paging through follows with a `cursor`. Protected by an `X-Run-Key` header (`RUN_KEY` secret).
 - **Data source:** Roblox's public, unauthenticated web APIs:
   - `apis.roblox.com/universes/v1/places/{placeId}/universe` (game link → universe)
   - `apis.roblox.com/virtual-events/v1/universes/{universeId}/virtual-events` (event list)

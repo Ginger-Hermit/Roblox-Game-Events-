@@ -1,5 +1,5 @@
 # Security guard: red cross if any of these safety rules is undone.
-import pathlib, sys
+import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 f = lambda p: (R / p).read_text()
 checks = {
@@ -7,8 +7,8 @@ checks = {
     "Daily run needs RUN_KEY": "!env.RUN_KEY ||" in f("functions/api/run.js"),
     "Webhooks encrypted (AES-GCM)": "AES-GCM" in f("functions/api/_lib.js"),
     "Logs hide webhook links": "[webhook hidden]" in f("functions/api/_lib.js"),
-    "Log links encrypted too": f("functions/api/turn-on.js").count("s.log = ") == f("functions/api/turn-on.js").count("s.log = await lock(log, env)") == 2,
-    "Changing a log needs the full webhook": "!(await owns(s, hook, env))" in f("functions/api/turn-on.js"),
+    "Log links encrypted too": (sets := re.findall(r"\.log = (.*?);", f("functions/api/turn-on.js"))) and set(sets) == {"await lock(log, env)"},
+    "Changing a log needs the full webhook": "adding = log && saved && await owns(saved, hook, env)" in f("functions/api/turn-on.js") and "if (!adding) return" in f("functions/api/turn-on.js"),
     "Posts can't ping anyone": "allowed_mentions: { parse: [] }" in f("functions/api/_lib.js"),
     "Strict page safety rules": all(x in f("site/_headers") for x in
         ["default-src 'none'", "script-src 'self'", "frame-ancestors 'none'", "nosniff"]),

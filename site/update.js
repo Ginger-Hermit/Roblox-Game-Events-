@@ -1,7 +1,7 @@
-// Patch note: Anyone can add a log channel that says when their own game starts, stops or has a problem. It replaces the site owner's log.
+// Patch note: A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name.
 // Update check: compares this page's BUILD with version.txt on the same site (nothing about you is sent).
-const BUILD = "1.0.53";
-const NOTE = "Anyone can add a log channel that says when their own game starts, stops or has a problem. It replaces the site owner's log.";
+const BUILD = "1.0.54";
+const NOTE = "A broken daily check can be run again without missing games, daily limits reset every day, and links with only a number show the game's real name.";
 (async () => {
   try {
     const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });
